@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Ezra Labs — Agentic AI Enterprise'
+export const alt = 'Ezra Labs — An agentic AI enterprise'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -17,7 +17,7 @@ export default async function OGImage() {
           fontFamily: 'system-ui, -apple-system, sans-serif',
         }}
       >
-        {/* Inner hairline border */}
+        {/* Hairline inset border */}
         <div
           style={{
             position: 'absolute',
@@ -29,18 +29,77 @@ export default async function OGImage() {
           }}
         />
 
-        {/* Triangle at x:120, vertical centre, 180px */}
+        {/* EZRA LABS 2026 eyebrow */}
         <div
           style={{
             position: 'absolute',
-            left: 120,
-            top: 315 - 90,
-            width: 180,
-            height: 180,
+            left: 80,
+            top: 80,
+            fontSize: 18,
+            fontWeight: 500,
+            letterSpacing: '0.2em',
+            color: '#7a7a7a',
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
             display: 'flex',
           }}
         >
-          <svg width="180" height="180" viewBox="0 0 200 200">
+          EZRA LABS · 2026
+        </div>
+
+        {/* Statement — left column, vertically centred-ish */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 80,
+            top: 180,
+            display: 'flex',
+            flexDirection: 'column',
+            fontWeight: 900,
+            fontSize: 96,
+            letterSpacing: '-0.02em',
+            lineHeight: 0.95,
+            color: '#fff',
+            maxWidth: 720,
+          }}
+        >
+          <span>An agentic</span>
+          <span style={{ display: 'flex', gap: 24 }}>
+            <span>AI</span>
+            <span
+              style={{
+                background: 'linear-gradient(90deg,#00e6b0,#5db8fe,#b06aff)',
+                backgroundClip: 'text',
+                color: 'transparent',
+              }}
+            >
+              enterprise.
+            </span>
+          </span>
+          <span
+            style={{
+              marginTop: 28,
+              fontSize: 28,
+              fontWeight: 300,
+              color: '#999',
+              letterSpacing: 0,
+            }}
+          >
+            Quietly shipping ventures.
+          </span>
+        </div>
+
+        {/* Triangle — right side */}
+        <div
+          style={{
+            position: 'absolute',
+            right: 120,
+            top: 175,
+            width: 280,
+            height: 280,
+            display: 'flex',
+          }}
+        >
+          <svg width="280" height="280" viewBox="0 0 200 200">
             <defs>
               <linearGradient id="og-grad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#00e6b0" />
@@ -57,53 +116,17 @@ export default async function OGImage() {
           </svg>
         </div>
 
-        {/* EZRA wordmark at x:360, baseline y:310 */}
-        <div
-          style={{
-            position: 'absolute',
-            left: 360,
-            top: 170,
-            fontSize: 140,
-            fontWeight: 900,
-            letterSpacing: '0.08em',
-            lineHeight: 1,
-            background: 'linear-gradient(90deg,#00e6b0,#5db8fe,#b06aff)',
-            backgroundClip: 'text',
-            color: 'transparent',
-            display: 'flex',
-          }}
-        >
-          EZRA
-        </div>
-
-        {/* LABS. at y:370 */}
-        <div
-          style={{
-            position: 'absolute',
-            left: 360,
-            top: 370,
-            fontSize: 32,
-            fontWeight: 400,
-            letterSpacing: '0.5em',
-            color: '#7a7a7a',
-            display: 'flex',
-            alignItems: 'baseline',
-          }}
-        >
-          <span>LABS</span>
-          <span style={{ color: '#00e6b0', marginLeft: '0.1em' }}>.</span>
-        </div>
-
         {/* Footer left: ezralabs.ai mono */}
         <div
           style={{
             position: 'absolute',
             left: 80,
-            top: 570,
-            fontSize: 20,
+            top: 558,
+            fontSize: 18,
             fontWeight: 500,
             color: '#444',
             fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            letterSpacing: '0.15em',
             display: 'flex',
           }}
         >
@@ -115,8 +138,8 @@ export default async function OGImage() {
           style={{
             position: 'absolute',
             right: 80,
-            top: 570,
-            fontSize: 20,
+            top: 558,
+            fontSize: 18,
             fontWeight: 300,
             color: '#888',
             display: 'flex',

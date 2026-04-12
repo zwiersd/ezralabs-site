@@ -1,55 +1,34 @@
-import { Triangle } from '@/components/primitives/Triangle'
-import { Wordmark } from '@/components/primitives/Wordmark'
+import { HeroTriangle } from '@/components/primitives/HeroTriangle'
 
 /**
  * Section 1 — Hero.
- * Centred, full-viewport, with mount-choreographed animations.
- * EZRA paints at opacity 1 from frame 1 (LCP candidate). Triangle draws in,
- * LABS / subline / tagline fade in sequentially. Timing in globals.css.
+ * Asymmetric grid: kinetic type left, cursor-tilt triangle right.
+ * The h1 paints at opacity 1 from frame 1 (LCP candidate).
  */
 export function Hero() {
   return (
-    <section
-      className="relative flex min-h-screen flex-col items-center justify-center text-center"
-      style={{ padding: '96px 24px' }}
-    >
-      {/* Accessible heading for screen readers only */}
-      <h1 className="sr-only">Ezra Labs — Agentic AI Enterprise</h1>
-
-      <Triangle
-        animated
-        size="clamp(120px, 20vw, 200px)"
-        className="mb-12"
-        gradientId="hero"
-      />
-
-      <Wordmark />
-
-      <div
-        className="hero-subline mono"
-        style={{
-          marginTop: 32,
-          fontSize: '0.85rem',
-          fontWeight: 500,
-          letterSpacing: '0.3em',
-          textTransform: 'uppercase',
-          color: 'var(--text-4)',
-        }}
-      >
-        AGENTIC AI ENTERPRISE · ezralabs.ai
-      </div>
-
-      <div
-        className="hero-tagline"
-        style={{
-          marginTop: 40,
-          fontSize: '1rem',
-          fontWeight: 300,
-          letterSpacing: '0.05em',
-          color: 'var(--text-3)',
-        }}
-      >
-        Powerful. Responsible. Truthful.
+    <section className="hero-section">
+      <div className="hero-grid">
+        <div className="hero-left">
+          <div
+            className="t-label"
+            style={{ color: 'var(--text-4)', marginBottom: 32 }}
+          >
+            EZRA LABS · 2026
+          </div>
+          <h1 className="hero-headline">
+            <span className="hero-line">An agentic</span>
+            <span className="hero-line">
+              AI <span className="gradient-text">enterprise.</span>
+            </span>
+            <span className="hero-subline-text">
+              Quietly shipping ventures.
+            </span>
+          </h1>
+        </div>
+        <div className="hero-right">
+          <HeroTriangle />
+        </div>
       </div>
     </section>
   )

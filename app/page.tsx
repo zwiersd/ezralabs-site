@@ -1,21 +1,19 @@
 import { Hero } from '@/components/sections/Hero'
-import { WhatThisIs } from '@/components/sections/WhatThisIs'
-import { Capability } from '@/components/sections/Capability'
-import { OperatingPrinciple } from '@/components/sections/OperatingPrinciple'
-import { Responsibility } from '@/components/sections/Responsibility'
-import { Truth } from '@/components/sections/Truth'
-import { ManifestoCloser } from '@/components/sections/ManifestoCloser'
+import { Statement } from '@/components/sections/Statement'
+import { Ventures } from '@/components/sections/Ventures'
+import { Marquee } from '@/components/sections/Marquee'
+import { Pact } from '@/components/sections/Pact'
+import { Closer } from '@/components/sections/Closer'
 
 export default function HomePage() {
   return (
     <main id="main">
       <Hero />
-      <WhatThisIs />
-      <Capability />
-      <OperatingPrinciple />
-      <Responsibility />
-      <Truth />
-      <ManifestoCloser />
+      <Statement />
+      <Ventures />
+      <Marquee />
+      <Pact />
+      <Closer />
     </main>
   )
 }

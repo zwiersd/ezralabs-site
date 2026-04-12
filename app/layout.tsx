@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { rootMetadata } from '@/lib/metadata'
+import { TopNav } from '@/components/nav/TopNav'
 
 // Inter weights (audited in use): 300 (body, t-medium, t-small), 400 (LABS,
 // Hero subline, Capability tile body), 700 (strong leads, tile titles),
@@ -51,6 +52,7 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <TopNav />
         {children}
         <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
       </body>
