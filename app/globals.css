@@ -512,17 +512,16 @@ body {
 
 .ventures-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
 }
 
-.ventures-grid > *:nth-child(3) { transform: translateY(64px); }
-.ventures-grid > *:nth-child(4) { transform: translateY(-64px); }
+@media (max-width: 1199px) {
+  .ventures-grid { grid-template-columns: 1fr 1fr; }
+}
 
-@media (max-width: 899px) {
-  .ventures-grid { grid-template-columns: 1fr; gap: 32px; }
-  .ventures-grid > *:nth-child(3),
-  .ventures-grid > *:nth-child(4) { transform: none; }
+@media (max-width: 699px) {
+  .ventures-grid { grid-template-columns: 1fr; gap: 24px; }
   .ventures-header { margin-bottom: 56px; }
 }
 
@@ -540,12 +539,22 @@ body {
 
 .venture-card:hover { transform: translateY(-4px); }
 
-.ventures-grid > *:nth-child(3):hover { transform: translateY(60px); }
-.ventures-grid > *:nth-child(4):hover { transform: translateY(-68px); }
+.venture-card-next .venture-card-art { opacity: 0.7; }
+.venture-card-next:hover .venture-card-art { opacity: 1; transition: opacity 400ms var(--ease-out); }
 
-@media (max-width: 899px) {
-  .ventures-grid > *:nth-child(3):hover,
-  .ventures-grid > *:nth-child(4):hover { transform: translateY(-4px); }
+.venture-card-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 4px 10px;
+  background: rgba(0, 230, 176, 0.08);
+  border: 1px solid var(--emerald);
+  border-radius: 2px;
+  color: var(--emerald);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  z-index: 2;
 }
 
 .venture-card::after {

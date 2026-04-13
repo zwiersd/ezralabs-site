@@ -1,27 +1,49 @@
+/**
+ * Domains — the fields Ezra Labs operates in, or is about to.
+ * Kept intentionally abstract. Specific products stay behind the scenes.
+ */
 export const ventures = [
   {
-    slug: 'transcryb',
-    name: 'Transcryb',
-    tagline: 'Speech to structured text, in your pocket.',
-    category: 'Audio · iOS',
+    slug: 'audio',
+    name: 'Audio & voice',
+    tagline: 'Speech, transcription, synthesis, understanding.',
+    category: 'Consumer · iOS',
+    status: 'active',
   },
   {
-    slug: 'everydaypb',
-    name: 'EverydayPB',
-    tagline: 'Running culture, quietly obsessed.',
-    category: 'Media · Web',
+    slug: 'finance',
+    name: 'Finance & markets',
+    tagline: 'Algorithmic trading, signal generation, risk systems.',
+    category: 'Fintech · Proprietary',
+    status: 'active',
   },
   {
-    slug: 'uncltr',
-    name: 'Uncltr',
-    tagline: 'Writing that clears the clutter.',
-    category: 'Publishing · Web',
+    slug: 'media',
+    name: 'Publishing & media',
+    tagline: 'Editorial content, newsletters, owned audiences.',
+    category: 'Content · Web',
+    status: 'active',
   },
   {
-    slug: 'eezaly',
-    name: 'Eezaly',
-    tagline: 'E-signatures without the friction.',
-    category: 'SaaS · B2B',
+    slug: 'productivity',
+    name: 'SaaS & productivity',
+    tagline: 'Business tooling, contracts, workflow automation.',
+    category: 'B2B · Web',
+    status: 'active',
+  },
+  {
+    slug: 'prediction',
+    name: 'Prediction & exchange',
+    tagline: 'Sports modelling, exchange-based automation, arbitrage.',
+    category: 'Exchange · Quant',
+    status: 'next',
+  },
+  {
+    slug: 'health',
+    name: 'Health & performance',
+    tagline: 'Training data, physiological modelling, endurance.',
+    category: 'Consumer · Data',
+    status: 'next',
   },
 ] as const
 

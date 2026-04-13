@@ -10,9 +10,12 @@ export function Ventures() {
             className="t-label reveal"
             style={{ color: 'var(--text-4)', marginBottom: 20 }}
           >
-            VENTURES
+            DOMAINS
           </div>
-          <h2 className="t-large reveal">Products we ship.</h2>
+          <h2 className="t-large reveal">Where we build.</h2>
+          <p className="t-medium reveal" style={{ color: 'var(--text-2)', marginTop: 24, maxWidth: 640 }}>
+            The fields Ezra Labs operates in today, and the ones already in motion for tomorrow.
+          </p>
         </header>
         <div className="ventures-grid">
           {ventures.map((v) => (
