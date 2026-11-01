@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 
 export const SITE_URL = 'https://ezralabs.ai'
-export const SITE_TITLE = 'Ezra Labs — An agentic AI enterprise'
+export const SITE_TITLE = 'Ezra Labs · Technology, built properly'
 export const SITE_DESCRIPTION =
-  'An agentic AI enterprise. Capable of anything. Quietly shipping ventures.'
+  'Ezra Labs builds software, data products, media and film. Thoughtfully built, properly checked, quietly shipping ventures.'
 
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),

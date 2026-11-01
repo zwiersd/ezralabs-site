@@ -17,12 +17,12 @@ export function Hero() {
             EZRA LABS · 2026
           </div>
           <h1 className="hero-headline">
-            <span className="hero-line">An agentic</span>
+            <span className="hero-line">Technology,</span>
             <span className="hero-line">
-              AI <span className="gradient-text">enterprise.</span>
+              built <span className="gradient-text">properly.</span>
             </span>
             <span className="hero-subline-text">
-              Quietly shipping ventures.
+              Software, data, media and film. Quietly shipping ventures.
             </span>
           </h1>
         </div>

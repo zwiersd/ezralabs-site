@@ -19,10 +19,11 @@ export const ventures = [
   },
   {
     slug: 'media',
-    name: 'Publishing & media',
-    tagline: 'Editorial content, newsletters, owned audiences.',
-    category: 'Content · Web',
+    name: 'Media & production',
+    tagline: 'Video production, editorial content, owned audiences.',
+    category: 'Film · Content',
     status: 'active',
+    href: '/production',
   },
   {
     slug: 'productivity',

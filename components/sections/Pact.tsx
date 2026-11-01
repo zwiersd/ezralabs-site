@@ -1,9 +1,9 @@
-const POWER = ['We write.', 'We trade.', 'We build.', 'We ship.'] as const
+const POWER = ['We design.', 'We build.', 'We film.', 'We ship.'] as const
 const RESTRAINT = [
-  'We audit.',
+  'We test.',
+  'We check.',
   'We explain.',
-  'We stop.',
-  'We answer.',
+  'We stand behind it.',
 ] as const
 
 export function Pact() {
@@ -16,7 +16,7 @@ export function Pact() {
               className="t-label reveal"
               style={{ color: 'var(--emerald)', marginBottom: 32 }}
             >
-              POWER
+              CRAFT
             </div>
             <ul className="pact-list">
               {POWER.map((line, i) => (
@@ -36,7 +36,7 @@ export function Pact() {
               className="t-label reveal"
               style={{ color: 'var(--text-3)', marginBottom: 32 }}
             >
-              RESTRAINT
+              CARE
             </div>
             <ul className="pact-list">
               {RESTRAINT.map((line, i) => (
@@ -52,7 +52,7 @@ export function Pact() {
           </div>
         </div>
         <p className="pact-footer reveal t-medium">
-          One hand builds. The other checks.
+          Ambitious in what we make. Careful in how we make it.
         </p>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Ezra Labs — An agentic AI enterprise'
+export const alt = 'Ezra Labs · Technology, built properly'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -62,9 +62,9 @@ export default async function OGImage() {
             maxWidth: 720,
           }}
         >
-          <span>An agentic</span>
+          <span>Technology,</span>
           <span style={{ display: 'flex', gap: 24 }}>
-            <span>AI</span>
+            <span>built</span>
             <span
               style={{
                 background: 'linear-gradient(90deg,#00e6b0,#5db8fe,#b06aff)',
@@ -72,7 +72,7 @@ export default async function OGImage() {
                 color: 'transparent',
               }}
             >
-              enterprise.
+              properly.
             </span>
           </span>
           <span

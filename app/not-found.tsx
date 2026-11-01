@@ -26,7 +26,7 @@ export default function NotFound() {
         className="t-medium"
         style={{ marginTop: 24, color: 'var(--text-2)', maxWidth: 480 }}
       >
-        That page is not part of the machine.
+        That page does not exist.
       </p>
       <Link
         href="/"

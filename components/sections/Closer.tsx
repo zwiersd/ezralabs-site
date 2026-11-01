@@ -6,7 +6,7 @@ export function Closer() {
       <div className="closer-inner">
         <h2 className="closer-headline reveal t-giant">
           <span className="gradient-text">
-            The machines that build machines.
+            Good ideas, built properly.
           </span>
         </h2>
         <p

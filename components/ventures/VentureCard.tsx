@@ -3,7 +3,8 @@ import { VentureArt } from './VentureArt'
 
 export function VentureCard({ venture }: { venture: Venture }) {
   const isNext = venture.status === 'next'
-  return (
+  const href = 'href' in venture ? venture.href : undefined
+  const card = (
     <figure className={`venture-card reveal${isNext ? ' venture-card-next' : ''}`}>
       <div className="venture-card-art">
         <VentureArt variant={venture.slug} />
@@ -23,5 +24,12 @@ export function VentureCard({ venture }: { venture: Venture }) {
         <p className="venture-card-tagline">{venture.tagline}</p>
       </figcaption>
     </figure>
+  )
+  if (!href) return card
+  return (
+    // Plain anchor on purpose: the inline reveal observer only runs once per document.
+    <a href={href} className="venture-card-link" aria-label={`${venture.name}: ${venture.tagline}`}>
+      {card}
+    </a>
   )
 }

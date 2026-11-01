@@ -10,13 +10,13 @@ export function Statement() {
           className="reveal t-giant statement-line"
           style={{ ['--stagger-index' as string]: 0 }}
         >
-          Capable of anything.
+          Thoughtfully built.
         </span>
         <span
           className="reveal t-giant statement-line statement-line-dim"
           style={{ ['--stagger-index' as string]: 1 }}
         >
-          Answerable for everything.
+          Properly checked.
         </span>
         <span
           className="reveal t-giant statement-line"

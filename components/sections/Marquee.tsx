@@ -1,17 +1,16 @@
 'use client'
 
 const VERBS = [
-  'WRITE',
-  'TRADE',
-  'BUILD',
   'DESIGN',
-  'SHIP',
-  'AUDIT',
-  'ANALYSE',
+  'BUILD',
+  'CODE',
+  'FILM',
+  'EDIT',
   'RESEARCH',
-  'COMPOSE',
+  'ANALYSE',
+  'WRITE',
   'PUBLISH',
-  'LEARN',
+  'SHIP',
 ] as const
 
 const GRADIENT = ['BUILD', 'SHIP']
