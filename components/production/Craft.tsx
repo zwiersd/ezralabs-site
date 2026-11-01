@@ -88,26 +88,44 @@ function CaptionDemo() {
 function LogoDemo() {
   return (
     <div className="pd-demo pd-demo-logo">
-      <svg viewBox="0 0 200 200" className="pd-logo-mark">
-        <defs>
-          <linearGradient id="triangle-gradient-craft" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#00e6b0" />
-            <stop offset="50%" stopColor="#5db8fe" />
-            <stop offset="100%" stopColor="#b06aff" />
-          </linearGradient>
-        </defs>
-        <polygon
-          points="100,16 184,176 16,176"
-          fill="none"
-          stroke="url(#triangle-gradient-craft)"
-          strokeWidth={10}
-          strokeLinejoin="miter"
-        />
-      </svg>
-      <span className="pd-logo-rule" />
-      <span className="pd-logo-word">
-        EZRA LABS<span style={{ color: 'var(--neural)' }}>.</span>
-      </span>
+      <span className="pd-logo-aura" />
+      <span className="pd-logo-flare" />
+      <span className="pd-logo-burst" />
+      <div className="pd-logo-stage">
+        <svg viewBox="0 0 200 200" className="pd-logo-mark">
+          <defs>
+            <linearGradient id="triangle-gradient-craft" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#00e6b0" />
+              <stop offset="50%" stopColor="#5db8fe" />
+              <stop offset="100%" stopColor="#b06aff" />
+            </linearGradient>
+          </defs>
+          <polygon
+            className="pd-logo-bloom"
+            points="100,16 184,176 16,176"
+            fill="none"
+            stroke="url(#triangle-gradient-craft)"
+            strokeWidth={12}
+            strokeLinejoin="miter"
+          />
+          <polygon
+            points="100,16 184,176 16,176"
+            fill="none"
+            stroke="url(#triangle-gradient-craft)"
+            strokeWidth={12}
+            strokeLinejoin="miter"
+          />
+        </svg>
+        <div className="pd-logo-reveal">
+          <span className="pd-logo-rule" />
+          <div className="pd-logo-words">
+            <span className="pd-logo-word">
+              EZRA LABS<span className="pd-logo-dot">.</span>
+            </span>
+            <span className="pd-logo-dept">PRODUCTION DEPARTMENT</span>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

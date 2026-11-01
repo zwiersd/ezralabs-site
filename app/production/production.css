@@ -828,55 +828,211 @@
   92%, 100% { color: #3a3a46; background: transparent; }
 }
 
-/* 06 Logo animation */
+/* 06 Logo animation: cinematic reveal, 7s loop.
+   Draw the mark, flash, mark slides aside, wordmark tracks in, shine, hold, fade. */
 
 .pd-demo-logo {
-  gap: 18px;
-  background: radial-gradient(60% 70% at 50% 50%, #10101c 0%, #06060b 75%);
+  --logo-loop: 7s;
+  background: #030306;
+  isolation: isolate;
+}
+
+.pd-logo-aura {
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, #00e6b0, #5db8fe, #b06aff, #00e6b0);
+  filter: blur(60px);
+  opacity: 0;
+  z-index: -1;
+  animation:
+    pd-logo-aura var(--logo-loop) var(--ease-io) infinite,
+    pd-logo-spin 14s linear infinite;
+}
+
+.pd-logo-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 40px rgba(93, 184, 254, 0.8), inset 0 0 30px rgba(176, 106, 255, 0.6);
+  opacity: 0;
+  animation: pd-logo-burst var(--logo-loop) var(--ease-out) infinite;
+}
+
+.pd-logo-flare {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent, #5db8fe 30%, #fff 50%, #b06aff 70%, transparent);
+  box-shadow: 0 0 18px 2px rgba(93, 184, 254, 0.7);
+  opacity: 0;
+  transform: scaleX(0);
+  animation: pd-logo-flare var(--logo-loop) var(--ease-out) infinite;
+}
+
+.pd-logo-stage {
+  display: flex;
+  align-items: center;
+  animation: pd-logo-stage var(--logo-loop) var(--ease-io) infinite;
 }
 
 .pd-logo-mark {
   width: 64px;
   height: 64px;
+  flex-shrink: 0;
+  overflow: visible;
+  animation: pd-logo-mark var(--logo-loop) var(--ease-out) infinite;
 }
 
 .pd-logo-mark polygon {
   stroke-dasharray: 560;
-  stroke-dashoffset: 560;
-  animation: pd-logo-draw 6s var(--ease-out) infinite;
+  stroke-dashoffset: 0;
+  animation: pd-logo-draw var(--logo-loop) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.pd-logo-mark .pd-logo-bloom {
+  filter: blur(6px);
+  opacity: 0.9;
+}
+
+.pd-logo-reveal {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  max-width: 16em;
+  animation: pd-logo-open var(--logo-loop) var(--ease-out) infinite;
 }
 
 .pd-logo-rule {
   width: 2px;
-  height: 56px;
+  height: 58px;
+  margin: 0 18px 0 20px;
+  flex-shrink: 0;
   background: #fff;
-  transform-origin: center;
-  animation: pd-logo-rule 6s var(--ease-out) infinite;
+  animation: pd-logo-rule var(--logo-loop) var(--ease-out) infinite;
+}
+
+.pd-logo-words {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 .pd-logo-word {
   font-weight: 900;
-  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
-  letter-spacing: 0.04em;
-  animation: pd-logo-word 6s var(--ease-out) infinite;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  background: linear-gradient(100deg, #fff 0%, #fff 40%, #b8fff0 47%, #fff 50%, #e9d6ff 53%, #fff 60%, #fff 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pd-logo-word var(--logo-loop) var(--ease-out) infinite;
+}
+
+.pd-logo-dot {
+  display: inline-block;
+  -webkit-text-fill-color: var(--neural);
+  animation: pd-logo-dot var(--logo-loop) var(--ease-out) infinite;
+}
+
+.pd-logo-dept {
+  font-size: 0.5rem;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  color: rgba(255, 255, 255, 0.8);
+  animation: pd-logo-dept var(--logo-loop) var(--ease-out) infinite;
+}
+
+@keyframes pd-logo-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pd-logo-aura {
+  0%, 22%   { opacity: 0; }
+  30%       { opacity: 0.32; }
+  50%, 84%  { opacity: 0.14; }
+  96%, 100% { opacity: 0; }
 }
 
 @keyframes pd-logo-draw {
-  0%, 5%    { stroke-dashoffset: 560; opacity: 1; }
-  30%, 82%  { stroke-dashoffset: 0; opacity: 1; }
-  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+  0%, 3%    { stroke-dashoffset: 560; }
+  24%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes pd-logo-mark {
+  0%, 3%    { opacity: 0; transform: scale(0.9); filter: none; }
+  6%        { opacity: 1; }
+  24%       { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+  27%       { transform: scale(1.18); filter: drop-shadow(0 0 18px #fff) brightness(1.8); }
+  36%, 84%  { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(93, 184, 254, 0.55)); }
+  94%, 100% { opacity: 0; transform: scale(1); filter: none; }
+}
+
+@keyframes pd-logo-burst {
+  0%, 24%   { opacity: 0; transform: scale(0.3); }
+  26%       { opacity: 1; transform: scale(0.5); }
+  42%, 100% { opacity: 0; transform: scale(3.2); }
+}
+
+@keyframes pd-logo-flare {
+  0%, 24%   { opacity: 0; transform: scaleX(0); }
+  27%       { opacity: 1; transform: scaleX(1); }
+  40%, 100% { opacity: 0; transform: scaleX(1.2); }
+}
+
+@keyframes pd-logo-open {
+  0%, 30%   { max-width: 0; }
+  48%, 100% { max-width: 16em; }
 }
 
 @keyframes pd-logo-rule {
-  0%, 25%   { transform: scaleY(0); opacity: 1; }
-  35%, 82%  { transform: scaleY(1); opacity: 1; }
-  92%, 100% { transform: scaleY(1); opacity: 0; }
+  0%, 30%   { transform: scaleY(0); }
+  38%, 84%  { transform: scaleY(1); opacity: 1; }
+  94%, 100% { transform: scaleY(1); opacity: 0; }
 }
 
 @keyframes pd-logo-word {
-  0%, 33%   { opacity: 0; transform: translateX(-12px); letter-spacing: 0.2em; }
-  48%, 82%  { opacity: 1; transform: translateX(0); letter-spacing: 0.04em; }
-  92%, 100% { opacity: 0; transform: translateX(0); letter-spacing: 0.04em; }
+  0%, 34%   { opacity: 0; letter-spacing: 0.6em; filter: blur(10px); background-position: 100% 0; }
+  52%       { opacity: 1; letter-spacing: 0.03em; filter: blur(0); background-position: 100% 0; }
+  60%       { background-position: 100% 0; }
+  76%       { background-position: 0% 0; }
+  84%       { opacity: 1; letter-spacing: 0.03em; filter: blur(0); background-position: 0% 0; }
+  94%, 100% { opacity: 0; letter-spacing: 0.03em; filter: blur(6px); background-position: 0% 0; }
+}
+
+@keyframes pd-logo-dot {
+  0%, 50%   { transform: scale(0); }
+  55%       { transform: scale(1.8); }
+  60%, 100% { transform: scale(1); }
+}
+
+@keyframes pd-logo-dept {
+  0%, 48%   { opacity: 0; letter-spacing: 0.9em; transform: translateY(6px); }
+  62%, 84%  { opacity: 1; letter-spacing: 0.42em; transform: translateY(0); }
+  94%, 100% { opacity: 0; letter-spacing: 0.42em; transform: translateY(0); }
+}
+
+@keyframes pd-logo-stage {
+  0%, 84%   { transform: scale(1); }
+  96%, 100% { transform: scale(1.05); }
+}
+
+/* Reduced motion: show the finished lockup, still. */
+@media (prefers-reduced-motion: reduce) {
+  .pd-demo-logo *,
+  .pd-demo-logo *::before { animation: none !important; }
+  .pd-logo-burst, .pd-logo-flare { opacity: 0; }
 }
 
 /* ---------- Formats ---------- */
