@@ -30,15 +30,22 @@ export function TopNav() {
   return (
     <header ref={headerRef} className="top-nav" data-scrolled="false">
       <div className="top-nav-inner">
-        <a href="#main" aria-label="Ezra Labs — home" className="top-nav-brand">
+        {/* Full page load on purpose: the inline reveal observer only runs once per document. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" aria-label="Ezra Labs home" className="top-nav-brand">
           <Wordmark variant="inline" />
         </a>
-        <a
-          href="mailto:hello@ezralabs.ai"
-          className="t-label top-nav-link"
-        >
-          hello@ezralabs.ai
-        </a>
+        <nav className="top-nav-links" aria-label="Primary">
+          <a href="/production" className="t-label top-nav-link">
+            Production
+          </a>
+          <a
+            href="mailto:hello@ezralabs.ai"
+            className="t-label top-nav-link top-nav-email"
+          >
+            hello@ezralabs.ai
+          </a>
+        </nav>
       </div>
     </header>
   )

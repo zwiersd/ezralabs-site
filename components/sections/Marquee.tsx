@@ -14,13 +14,13 @@ const VERBS = [
   'LEARN',
 ] as const
 
-const GRADIENT = new Set(['BUILD', 'SHIP'])
+const GRADIENT = ['BUILD', 'SHIP']
 
-function Verb({ word }: { word: string }) {
+function Verb({ word, gradient }: { word: string; gradient: readonly string[] }) {
   return (
     <span
       className={
-        GRADIENT.has(word) ? 'marquee-word gradient-text' : 'marquee-word'
+        gradient.includes(word) ? 'marquee-word gradient-text' : 'marquee-word'
       }
     >
       {word}
@@ -28,29 +28,39 @@ function Verb({ word }: { word: string }) {
   )
 }
 
+type MarqueeProps = {
+  verbs?: readonly string[]
+  gradient?: readonly string[]
+  heading?: string
+}
+
 /**
  * Full-bleed kinetic marquee. Two copies of the verb string for seamless loop.
  * First copy exposes the heading semantically; second is aria-hidden.
  */
-export function Marquee() {
+export function Marquee({
+  verbs = VERBS,
+  gradient = GRADIENT,
+  heading = 'What Ezra Labs does',
+}: MarqueeProps = {}) {
   return (
     <section className="marquee-section" aria-labelledby="marquee-heading">
       <h2 id="marquee-heading" className="sr-only">
-        What Ezra Labs does
+        {heading}
       </h2>
       <div className="marquee">
         <div className="marquee-track" aria-hidden="false">
-          {VERBS.map((v, i) => (
+          {verbs.map((v, i) => (
             <span key={`a-${i}`} className="marquee-item">
-              <Verb word={v} />
+              <Verb word={v} gradient={gradient} />
               <span className="marquee-dot" aria-hidden="true">
                 ·
               </span>
             </span>
           ))}
-          {VERBS.map((v, i) => (
+          {verbs.map((v, i) => (
             <span key={`b-${i}`} className="marquee-item" aria-hidden="true">
-              <Verb word={v} />
+              <Verb word={v} gradient={gradient} />
               <span className="marquee-dot">·</span>
             </span>
           ))}

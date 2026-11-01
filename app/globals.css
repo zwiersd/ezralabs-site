@@ -378,6 +378,17 @@ body {
 
 .top-nav-link:hover { color: var(--text); }
 
+.top-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Phones: email moves to the footer so the nav never crowds the wordmark */
+@media (max-width: 480px) {
+  .top-nav-email { display: none; }
+}
+
 /* =============================================================================
    V2 — Hero
    ============================================================================= */
@@ -832,7 +843,8 @@ body {
 .site-footer-right { text-align: right; }
 
 @media (max-width: 640px) {
-  .site-footer-centre { display: none; }
+  .site-footer-right { display: none; }
+  .site-footer-centre { text-align: right; }
 }
 
 /* =============================================================================
