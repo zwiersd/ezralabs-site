@@ -4,6 +4,7 @@ import { ProductionHero } from '@/components/production/ProductionHero'
 import { Process } from '@/components/production/Process'
 import { Craft } from '@/components/production/Craft'
 import { Formats } from '@/components/production/Formats'
+import { Rush } from '@/components/production/Rush'
 import { ProductionCloser } from '@/components/production/ProductionCloser'
 import { Marquee } from '@/components/sections/Marquee'
 
@@ -50,6 +51,7 @@ export default function ProductionPage() {
       <Marquee verbs={VERBS} gradient={['CUT', 'GRADE']} heading="What the Production Department does" />
       <Craft />
       <Formats />
+      <Rush />
       <ProductionCloser />
     </main>
   )
