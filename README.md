@@ -22,7 +22,7 @@ npm run start       # serve production build
 npm run lint        # ESLint
 ```
 
-Node 20.x (see `.node-version`).
+Node 22.x (see `.node-version`).
 
 ## Structure
 
@@ -52,7 +52,7 @@ lib/
 
 ## Deploy
 
-Railway auto-deploys on push to `main`. Nixpacks picks up `nixpacks.toml` (Node 20) and runs `npm ci` → `npm run build` → `npm start`. `output: 'standalone'` is set in `next.config.ts` but Nixpacks runs the standard `next start`.
+Railway auto-deploys on push to `main`. Nixpacks picks up `nixpacks.toml` (Node 22) and runs `npm ci` → `npm run build` → `npm start`. `output: 'standalone'` is set in `next.config.ts` but Nixpacks runs the standard `next start`.
 
 Custom domain `ezralabs.ai` is configured in the Railway service settings. DNS is a CNAME to Railway's edge.
 
